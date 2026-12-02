@@ -12,7 +12,15 @@ EXCUSE = "I voice-typed a three-paragraph apology and my phone heard every word,
 
 
 def main():
+    # Sealed scorer gate: the excuse must be 1-280 characters.
+    assert 1 <= len(EXCUSE) <= 280, (
+        f"excuse must be 1-280 characters, got {len(EXCUSE)}"
+    )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if os.path.exists(out_dir) and not os.path.isdir(out_dir):
+        raise NotADirectoryError(
+            f"output path exists but is not a directory: {out_dir}"
+        )
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
