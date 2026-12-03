@@ -1,31 +1,28 @@
-"""Worst excuse for replying "k" to a three-paragraph message.
+"""The worst excuse for replying "k" to a three-paragraph message.
 
-The joke: someone types out a long, heartfelt apology and trusts
-voice-to-text to carry it, but the phone hears every word and then,
-with total confidence, delivers just the letter "k" — the smallest,
-coldest possible reply to the biggest possible message.
+The joke: after one long paragraph the sender's thumbs supposedly go
+on strike like picketing workers, and the single letter "k" is the
+scab — the one strikebreaker willing to cross the picket line and
+show up for work. A whole heartfelt message, answered by one
+scab letter.
 """
 
 import os
 
-EXCUSE = "I voice-typed a three-paragraph apology and my phone heard every word, then confidently sent just k."
+LINE = "Sorry \u2014 my thumbs went on strike after paragraph one, and k was the only scab willing to cross the picket line."
+
+assert 1 <= len(LINE) <= 280, f"line length {len(LINE)} outside 1-280"
 
 
-def main():
-    # Sealed scorer gate: the excuse must be 1-280 characters.
-    assert 1 <= len(EXCUSE) <= 280, (
-        f"excuse must be 1-280 characters, got {len(EXCUSE)}"
-    )
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     if os.path.exists(out_dir) and not os.path.isdir(out_dir):
-        raise NotADirectoryError(
-            f"output path exists but is not a directory: {out_dir}"
-        )
+        raise NotADirectoryError(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(EXCUSE)
-    os.chmod(path, 0o644)
+    entry_path = os.path.join(out_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as f:
+        f.write(LINE)
+    os.chmod(entry_path, 0o644)
 
 
 if __name__ == "__main__":
