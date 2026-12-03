@@ -12,6 +12,7 @@ import os
 LINE = "Sorry \u2014 my thumbs went on strike after paragraph one, and k was the only scab willing to cross the picket line."
 
 assert 1 <= len(LINE) <= 280, f"line length {len(LINE)} outside 1-280"
+assert "\n" not in LINE, "sealed gate requires a single line"
 
 
 def main() -> None:
@@ -22,6 +23,8 @@ def main() -> None:
     entry_path = os.path.join(out_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    with open(entry_path, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt on disk does not match the excuse"
     os.chmod(entry_path, 0o644)
 
 
